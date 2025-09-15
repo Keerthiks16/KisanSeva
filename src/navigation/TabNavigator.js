@@ -1,11 +1,11 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import HomeScreen from "../screens/HomeScreen";
-import SearchScreen from "../screens/SearchScreen";
-import SettingsScreen from "../screens/SettingsScreen";
 
 // Import an icon library
 import { Ionicons } from "@expo/vector-icons";
 import ActivityScreen from "../screens/ActivityScreen";
+import AnalyticsScreen from "../screens/AnalyticsScreen";
+import CropStressMapperScreen from "../screens/CropStressMapperScreen";
 
 const Tab = createBottomTabNavigator();
 
@@ -35,7 +35,7 @@ export default function TabNavigator() {
             iconName = focused ? "home" : "home-outline";
           } else if (route.name === "Activity") {
             iconName = focused ? "newspaper" : "newspaper-outline";
-          } else if (route.name === "Search") {
+          } else if (route.name === "Analytics") {
             iconName = focused ? "search" : "search-outline";
           } else if (route.name === "Settings") {
             iconName = focused ? "settings" : "settings-outline";
@@ -48,8 +48,8 @@ export default function TabNavigator() {
     >
       <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="Activity" component={ActivityScreen} />
-      <Tab.Screen name="Search" component={SearchScreen} />
-      <Tab.Screen name="Settings" component={SettingsScreen} />
+      <Tab.Screen name="Analytics" component={AnalyticsScreen} />
+      <Tab.Screen name="Settings" component={CropStressMapperScreen} />
     </Tab.Navigator>
   );
 }

@@ -1,233 +1,466 @@
 import { useNavigation } from "@react-navigation/native";
-import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-// You might need to install expo-image if using Image directly with network URLs
-// npx expo install expo-image
 
-// Dummy icons - In a real app, you'd use a dedicated icon library like @expo/vector-icons
-// For this prototype, we'll just use text placeholders or simple emojis.
-const Icon = ({ name, color = "text-green-500", size = "text-2xl" }) => (
-  <Text className={`${color} ${size} text-center`}>{name}</Text>
-);
-
-export default function HomeScreen() {
-  const navigation = useNavigation();
-
-  return (
-    <SafeAreaView className="flex-1 bg-green-900">
-      <ScrollView className="flex-1 p-4">
-        {/* Header Section */}
-        <View className="flex-row items-center justify-between mb-6">
-          <Text className="text-white text-3xl font-bold">KisanSeva</Text>
-          {/* Placeholder for an actual logo or user icon */}
-          <View className="w-10 h-10 bg-green-700 rounded-full items-center justify-center">
-            <Text className="text-white text-lg">KS</Text>
-          </View>
-        </View>
-
-        {/* Smart Agriculture Section */}
-        <Text className="text-white text-2xl font-bold mb-4">
-          Smart Agriculture
-        </Text>
-        <View className="mb-6">
-          <AgriculturalCard
-            title="Soil Health"
-            icon="🌱"
-            description="Monitor soil nutrient levels."
-            onPress={() => console.log("Go to Soil Health")}
-          />
-          <AgriculturalCard
-            title="Crop Management"
-            icon="🌾"
-            description="Track crop growth stages."
-            onPress={() => console.log("Go to Crop Management")}
-          />
-          <AgriculturalCard
-            title="Water Management"
-            icon="💧"
-            description="Optimize irrigation schedules."
-            onPress={() => console.log("Go to Water Management")}
-          />
-        </View>
-
-        {/* Living Conditions Section */}
-        <Text className="text-white text-2xl font-bold mb-4">
-          Living Conditions
-        </Text>
-        <View className="bg-green-700 rounded-lg p-4 mb-6">
-          <Text className="text-white text-lg font-semibold mb-2">
-            Weather Today
-          </Text>
-          <View className="flex-row items-center justify-between">
-            {/* Using a placeholder image from Unsplash for demonstration */}
-            {/* In a real app, you'd fetch an actual weather icon */}
-            <Image
-              source={{
-                uri: "https://images.unsplash.com/photo-1592210454359-9043f067919b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d2VhdGhlcnxlbnwwfHwwfHw%3D",
-              }}
-              className="w-20 h-20 rounded-md mr-4"
-            />
-            <View className="flex-1">
-              <Text className="text-white text-3xl font-bold">28°C</Text>
-              <Text className="text-green-200">Sunny, 7km/h Wind</Text>
-              <Text className="text-green-200">Humidity 60%</Text>
-            </View>
-          </View>
-        </View>
-
-        {/* Optimize Your Crops Section */}
-        <Text className="text-white text-2xl font-bold mb-4">
-          Optimize your Crops
-        </Text>
-        <View className="mb-6">
-          <OptimizeCropButton
-            title="Fertilizer Recommendation"
-            icon="🧪"
-            bgColor="bg-green-500"
-            onPress={() => console.log("Fertilizer")}
-          />
-          <OptimizeCropButton
-            title="Pest & Disease Detection"
-            icon="🐞"
-            bgColor="bg-orange-500"
-            onPress={() => console.log("Pest Detection")}
-          />
-          <OptimizeCropButton
-            title="Crop Yield Prediction"
-            icon="📈"
-            bgColor="bg-green-500"
-            onPress={() => console.log("Yield Prediction")}
-          />
-          <OptimizeCropButton
-            title="Market Price Analysis"
-            icon="💰"
-            bgColor="bg-red-500"
-            onPress={() => console.log("Market Price")}
-          />
-        </View>
-
-        {/* Crop Health & Monitoring Section */}
-        <Text className="text-white text-2xl font-bold mb-4">
-          Crop Health & Monitoring
-        </Text>
-        <View className="flex-row flex-wrap justify-between mb-6">
-          <SmallStatCard label="Temperature" value="30°C" icon="🌡️" />
-          <SmallStatCard label="Moisture" value="65%" icon="💦" />
-          <SmallStatCard label="pH Level" value="6.5" icon="🧪" />
-          <SmallStatCard label="Nutrients" value="Optimal" icon="✨" />
-        </View>
-
-        {/* Recent Activity Section */}
-        <Text className="text-white text-2xl font-bold mb-4">
-          Recent Activity
-        </Text>
-        <View className="mb-6">
-          <ActivityItem
-            icon="✅"
-            text="Irrigation cycle completed for Wheat field."
-            time="10 min ago"
-          />
-          <ActivityItem
-            icon="⚠️"
-            text="Pest alert detected in Corn field. Check now!"
-            time="30 min ago"
-          />
-        </View>
-
-        {/* Farming Tips Section (Horizontal Scroll) */}
-        <Text className="text-white text-2xl font-bold mb-4">Farming Tips</Text>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          className="mb-8"
-        >
-          <TipCard
-            imageUri="https://images.unsplash.com/photo-1596207851137-ea76a086a02b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGNyb3BzfGVufDB8fDB8fHww"
-            title="Best Practices for Rice Cultivation"
-            onPress={() => console.log("Tip 1")}
-          />
-          <TipCard
-            imageUri="https://images.unsplash.com/photo-1517409477810-77114c6e94e4?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzh8fGNyb3BzfGVufDB8fDB8fHww"
-            title="Seasonal Crop Planning"
-            onPress={() => console.log("Tip 2")}
-          />
-          <TipCard
-            imageUri="https://images.unsplash.com/photo-1555776077-d359695b28d7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDF8fGNyb3BzfGVufDB8fDB8fHww"
-            title="Dealing with Common Pests"
-            onPress={() => console.log("Tip 3")}
-          />
-        </ScrollView>
-
-        {/* This is just a placeholder for the original "Go to Details" button,
-            you can remove or integrate it as needed */}
-        <TouchableOpacity
-          onPress={() => navigation.navigate("Details")}
-          className="bg-blue-500 p-3 rounded-lg self-center mb-6"
-        >
-          <Text className="text-white text-lg">Go to Details Page</Text>
-        </TouchableOpacity>
-      </ScrollView>
-    </SafeAreaView>
-  );
-}
-
-// Reusable Components (defined below HomeScreen for clarity)
-
+// Reusable Components
 const AgriculturalCard = ({ title, icon, description, onPress }) => (
-  <TouchableOpacity
-    className="flex-row items-center bg-green-700 p-4 rounded-lg mb-3 shadow-md"
-    onPress={onPress}
-  >
-    <View className="bg-green-800 p-3 rounded-full mr-4">
-      <Text className="text-3xl">{icon}</Text>
+  <TouchableOpacity style={styles.agriCard} onPress={onPress}>
+    <View style={styles.agriCardIconContainer}>
+      <Text style={styles.agriCardIcon}>{icon}</Text>
     </View>
-    <View className="flex-1">
-      <Text className="text-white text-lg font-semibold">{title}</Text>
-      <Text className="text-green-200 text-sm">{description}</Text>
+    <View style={styles.agriCardTextContainer}>
+      <Text style={styles.agriCardTitle}>{title}</Text>
+      <Text style={styles.agriCardDesc}>{description}</Text>
     </View>
   </TouchableOpacity>
 );
 
 const OptimizeCropButton = ({ title, icon, bgColor, onPress }) => (
   <TouchableOpacity
-    className={`${bgColor} p-4 rounded-lg mb-3 flex-row items-center justify-center shadow-md`}
+    style={[styles.optimizeButton, { backgroundColor: bgColor }]}
     onPress={onPress}
   >
-    <Text className="text-3xl mr-3">{icon}</Text>
-    <Text className="text-white text-xl font-bold">{title}</Text>
+    <Text style={styles.optimizeIcon}>{icon}</Text>
+    <Text style={styles.optimizeTitle}>{title}</Text>
   </TouchableOpacity>
 );
 
 const SmallStatCard = ({ label, value, icon }) => (
-  <View className="w-[48%] bg-green-700 p-3 rounded-lg mb-3 items-center justify-center shadow-md">
-    <Text className="text-3xl mb-1">{icon}</Text>
-    <Text className="text-green-200 text-xs">{label}</Text>
-    <Text className="text-white text-lg font-bold">{value}</Text>
+  <View style={styles.smallStatCard}>
+    <Text style={styles.smallStatIcon}>{icon}</Text>
+    <Text style={styles.smallStatLabel}>{label}</Text>
+    <Text style={styles.smallStatValue}>{value}</Text>
   </View>
 );
 
 const ActivityItem = ({ icon, text, time }) => (
-  <View className="flex-row items-center bg-green-700 p-3 rounded-lg mb-2 shadow-md">
-    <Text className="text-xl mr-3">{icon}</Text>
-    <View className="flex-1">
-      <Text className="text-white text-base">{text}</Text>
-      <Text className="text-green-300 text-xs">{time}</Text>
+  <View style={styles.activityItem}>
+    <Text style={styles.activityIcon}>{icon}</Text>
+    <View style={styles.activityTextContainer}>
+      <Text style={styles.activityText}>{text}</Text>
+      <Text style={styles.activityTime}>{time}</Text>
     </View>
   </View>
 );
 
 const TipCard = ({ imageUri, title, onPress }) => (
-  <TouchableOpacity
-    className="w-48 bg-green-700 rounded-lg overflow-hidden mr-4 shadow-md"
-    onPress={onPress}
-  >
+  <TouchableOpacity style={styles.tipCard} onPress={onPress}>
     <Image
       source={{ uri: imageUri }}
-      className="w-full h-28"
+      style={styles.tipCardImage}
       resizeMode="cover"
     />
-    <View className="p-3">
-      <Text className="text-white text-base font-semibold">{title}</Text>
+    <View style={styles.tipCardContent}>
+      <Text style={styles.tipCardTitle}>{title}</Text>
     </View>
   </TouchableOpacity>
 );
+
+// Main Component
+export default function HomeScreen() {
+  const navigation = useNavigation();
+
+  return (
+    <LinearGradient
+      colors={["#0A100D", "#042f2b", "#000000"]}
+      style={styles.background}
+    >
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView style={styles.scrollView}>
+          {/* Header Section */}
+          <View style={styles.header}>
+            <Text style={styles.headerTitle}>KisanSeva</Text>
+            {/* Placeholder for an actual logo or user icon */}
+            <View style={styles.userIcon}>
+              <Text style={styles.userIconText}>KS</Text>
+            </View>
+          </View>
+
+          {/* Smart Agriculture Section */}
+          <Text style={styles.sectionTitle}>Smart Agriculture</Text>
+          <View style={styles.cardContainer}>
+            <AgriculturalCard
+              title="Soil Health"
+              icon="🌱"
+              description="Monitor soil nutrient levels."
+              onPress={() => console.log("Go to Soil Health")}
+            />
+            <AgriculturalCard
+              title="Crop Management"
+              icon="🌾"
+              description="Track crop growth stages."
+              onPress={() => console.log("Go to Crop Management")}
+            />
+            <AgriculturalCard
+              title="Water Management"
+              icon="💧"
+              description="Optimize irrigation schedules."
+              onPress={() => console.log("Go to Water Management")}
+            />
+          </View>
+
+          {/* Living Conditions Section */}
+          <Text style={styles.sectionTitle}>Living Conditions</Text>
+          <View style={styles.weatherCard}>
+            <Text style={styles.weatherTitle}>Weather Today</Text>
+            <View style={styles.weatherContent}>
+              {/* Using a placeholder image from Unsplash for demonstration */}
+              {/* In a real app, you'd fetch an actual weather icon */}
+              <Image
+                source={{
+                  uri: "https://images.unsplash.com/photo-1592210454359-9043f067919b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d2VhdGhlcnxlbnwwfHwwfHw%3D",
+                }}
+                style={styles.weatherImage}
+              />
+              <View style={styles.weatherInfo}>
+                <Text style={styles.weatherTemp}>28°C</Text>
+                <Text style={styles.weatherDesc}>Sunny, 7km/h Wind</Text>
+                <Text style={styles.weatherDesc}>Humidity 60%</Text>
+              </View>
+            </View>
+          </View>
+
+          {/* Optimize Your Crops Section */}
+          <Text style={styles.sectionTitle}>Optimize your Crops</Text>
+          <View style={styles.cardContainer}>
+            <OptimizeCropButton
+              title="Fertilizer Recommendation"
+              icon="🧪"
+              bgColor="#16a34a"
+              onPress={() => console.log("Fertilizer")}
+            />
+            <OptimizeCropButton
+              title="Pest & Disease Detection"
+              icon="🐞"
+              bgColor="#fb923c"
+              onPress={() => console.log("Pest Detection")}
+            />
+            <OptimizeCropButton
+              title="Crop Yield Prediction"
+              icon="📈"
+              bgColor="#16a34a"
+              onPress={() => console.log("Yield Prediction")}
+            />
+            <OptimizeCropButton
+              title="Market Price Analysis"
+              icon="💰"
+              bgColor="#ef4444"
+              onPress={() => console.log("Market Price")}
+            />
+          </View>
+
+          {/* Crop Health & Monitoring Section */}
+          <Text style={styles.sectionTitle}>Crop Health & Monitoring</Text>
+          <View style={styles.smallCardContainer}>
+            <SmallStatCard label="Temperature" value="30°C" icon="🌡️" />
+            <SmallStatCard label="Moisture" value="65%" icon="💦" />
+            <SmallStatCard label="pH Level" value="6.5" icon="🧪" />
+            <SmallStatCard label="Nutrients" value="Optimal" icon="✨" />
+          </View>
+
+          {/* Recent Activity Section */}
+          <Text style={styles.sectionTitle}>Recent Activity</Text>
+          <View style={styles.cardContainer}>
+            <ActivityItem
+              icon="✅"
+              text="Irrigation cycle completed for Wheat field."
+              time="10 min ago"
+            />
+            <ActivityItem
+              icon="⚠️"
+              text="Pest alert detected in Corn field. Check now!"
+              time="30 min ago"
+            />
+          </View>
+
+          {/* Farming Tips Section (Horizontal Scroll) */}
+          <Text style={styles.sectionTitle}>Farming Tips</Text>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.horizontalScroll}
+          >
+            <TipCard
+              imageUri="https://images.unsplash.com/photo-1596207851137-ea76a086a02b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGNyb3BzfGVufDB8fDB8fHww"
+              title="Best Practices for Rice Cultivation"
+              onPress={() => console.log("Tip 1")}
+            />
+            <TipCard
+              imageUri="https://images.unsplash.com/photo-1517409477810-77114c6e94e4?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzh8fGNyb3BzfGVufDB8fDB8fHww"
+              title="Seasonal Crop Planning"
+              onPress={() => console.log("Tip 2")}
+            />
+            <TipCard
+              imageUri="https://images.unsplash.com/photo-1555776077-d359695b28d7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDF8fGNyb3BzfGVufDB8fDB8fHww"
+              title="Dealing with Common Pests"
+              onPress={() => console.log("Tip 3")}
+            />
+          </ScrollView>
+
+          {/* This is just a placeholder for the original "Go to Details" button,
+              you can remove or integrate it as needed */}
+          <TouchableOpacity
+            onPress={() => navigation.navigate("Details")}
+            style={styles.detailsButton}
+          >
+            <Text style={styles.detailsButtonText}>Go to Details Page</Text>
+          </TouchableOpacity>
+        </ScrollView>
+      </SafeAreaView>
+    </LinearGradient>
+  );
+}
+
+// StyleSheet for all components
+const styles = StyleSheet.create({
+  background: {
+    flex: 1,
+  },
+  safeArea: {
+    flex: 1,
+  },
+  scrollView: {
+    flex: 1,
+    padding: 16,
+  },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 24,
+  },
+  headerTitle: {
+    color: "white",
+    fontSize: 28,
+    fontWeight: "bold",
+  },
+  userIcon: {
+    width: 40,
+    height: 40,
+    backgroundColor: "rgba(34, 197, 94, 0.3)",
+    borderRadius: 20,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  userIconText: {
+    color: "white",
+    fontSize: 18,
+  },
+  sectionTitle: {
+    color: "white",
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 16,
+  },
+  cardContainer: {
+    marginBottom: 24,
+  },
+  agriCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "rgba(34, 197, 94, 0.1)",
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+    shadowColor: "#22c55e",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 3,
+  },
+  agriCardIconContainer: {
+    backgroundColor: "rgba(34, 197, 94, 0.2)",
+    padding: 12,
+    borderRadius: 25,
+    marginRight: 16,
+  },
+  agriCardIcon: {
+    fontSize: 28,
+  },
+  agriCardTextContainer: {
+    flex: 1,
+  },
+  agriCardTitle: {
+    color: "white",
+    fontSize: 18,
+    fontWeight: "600",
+  },
+  agriCardDesc: {
+    color: "#bbf7d0",
+    fontSize: 14,
+  },
+  weatherCard: {
+    backgroundColor: "rgba(34, 197, 94, 0.1)",
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 24,
+    shadowColor: "#22c55e",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 3,
+  },
+  weatherTitle: {
+    color: "white",
+    fontSize: 18,
+    fontWeight: "600",
+    marginBottom: 8,
+  },
+  weatherContent: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  weatherImage: {
+    width: 80,
+    height: 80,
+    borderRadius: 8,
+    marginRight: 16,
+  },
+  weatherInfo: {
+    flex: 1,
+  },
+  weatherTemp: {
+    color: "white",
+    fontSize: 32,
+    fontWeight: "bold",
+  },
+  weatherDesc: {
+    color: "#bbf7d0",
+    fontSize: 14,
+  },
+  optimizeButton: {
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    elevation: 5,
+  },
+  optimizeIcon: {
+    fontSize: 28,
+    marginRight: 12,
+  },
+  optimizeTitle: {
+    color: "white",
+    fontSize: 20,
+    fontWeight: "bold",
+  },
+  smallCardContainer: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    marginBottom: 24,
+  },
+  smallStatCard: {
+    width: "48%",
+    backgroundColor: "rgba(34, 197, 94, 0.1)",
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "#22c55e",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 3,
+  },
+  smallStatIcon: {
+    fontSize: 28,
+    marginBottom: 4,
+  },
+  smallStatLabel: {
+    color: "#bbf7d0",
+    fontSize: 12,
+  },
+  smallStatValue: {
+    color: "white",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+  activityItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "rgba(34, 197, 94, 0.1)",
+    padding: 12,
+    borderRadius: 12,
+    marginBottom: 8,
+    shadowColor: "#22c55e",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 3,
+  },
+  activityIcon: {
+    fontSize: 20,
+    marginRight: 12,
+  },
+  activityTextContainer: {
+    flex: 1,
+  },
+  activityText: {
+    color: "white",
+    fontSize: 16,
+  },
+  activityTime: {
+    color: "#bbf7d0",
+    fontSize: 12,
+  },
+  horizontalScroll: {
+    marginBottom: 24,
+  },
+  tipCard: {
+    width: 192,
+    backgroundColor: "rgba(34, 197, 94, 0.1)",
+    borderRadius: 12,
+    overflow: "hidden",
+    marginRight: 16,
+    shadowColor: "#22c55e",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 3,
+  },
+  tipCardImage: {
+    width: "100%",
+    height: 112,
+  },
+  tipCardContent: {
+    padding: 12,
+  },
+  tipCardTitle: {
+    color: "white",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  detailsButton: {
+    backgroundColor: "#3b82f6",
+    padding: 12,
+    borderRadius: 8,
+    alignSelf: "center",
+    marginBottom: 24,
+    shadowColor: "#3b82f6",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
+    elevation: 5,
+  },
+  detailsButtonText: {
+    color: "white",
+    fontSize: 16,
+  },
+});
